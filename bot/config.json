@@ -1,0 +1,58 @@
+{
+  "_comment": "ДЕМО. Единственный файл для правки данных студии. Цены, правило карты лояльности, бонус «мы скучаем» и интервалы ниже - ПРИМЕРНЫЕ (заглушки демо), заменить на реальные.",
+  "demo": true,
+  "studio": {
+    "name": "Miu Nails",
+    "tagline": "ногтевая студия",
+    "address": "Минск, ул. Макаёнка 12В, цокольный этаж",
+    "phone": "+375 29 210-39-49",
+    "instagram": "https://instagram.com/miunails_studio",
+    "booking_url": "https://dikidi.ru/2104804",
+    "viber_chat": "viber://chat?number=%2B375292103949",
+    "telegram_chat": "https://t.me/+375292103949",
+    "yandex_maps": "https://yandex.by/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%91%D0%BD%D0%BA%D0%B0%2012%D0%92",
+    "yandex_review_url": "https://yandex.by/maps/?text=Miu%20Nails%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%91%D0%BD%D0%BA%D0%B0%2012%D0%92"
+  },
+  "route": {
+    "_comment": "Маршрут до двери: 3 фото. Фото пока заглушки - заменить на реальные снимки входа (файлы в media/, для Viber нужны публичные https-ссылки: media_base_url + file).",
+    "media_base_url": "https://guzerchuk.site/demo/miunails/img/route/",
+    "steps": [
+      {"file": "route-1.jpg", "caption": "1/3 Вход с торца дома."},
+      {"file": "route-2.jpg", "caption": "2/3 Спуск в цокольный этаж."},
+      {"file": "route-3.jpg", "caption": "3/3 Дверь студии. Не нашли - позвоните, встретим."}
+    ]
+  },
+  "loyalty": {
+    "_comment": "демо: каждый N-й визит со скидкой",
+    "every": 6,
+    "discount_pct": 15
+  },
+  "intervals": {
+    "_comment": "демо: часы и дни",
+    "rate_after_hours": 2,
+    "correction_after_days": 21,
+    "winback_after_days": 45
+  },
+  "winback": {
+    "_comment": "демо: текст и бонус для «Мы скучаем», рассылку подтверждает владелица",
+    "bonus": "-10% на любую услугу до конца месяца",
+    "text": "Мы скучаем! Давно вас не видели.\nДарим {bonus}.\nЗапишитесь, когда удобно."
+  },
+  "prices": {
+    "_comment": "демо: цены примерные, точные - у мастера",
+    "note": "Цены примерные (демо), точные уточняйте у мастера.",
+    "items": [
+      {"category": "Маникюр", "name": "Маникюр без покрытия", "price_from": 30},
+      {"category": "Маникюр", "name": "Маникюр с покрытием гель-лак", "price_from": 50},
+      {"category": "Маникюр", "name": "Укрепление + покрытие", "price_from": 60},
+      {"category": "Маникюр", "name": "Наращивание", "price_from": 80},
+      {"category": "Маникюр", "name": "Коррекция наращивания", "price_from": 65},
+      {"category": "Педикюр", "name": "Педикюр с покрытием", "price_from": 65},
+      {"category": "Педикюр", "name": "Педикюр без покрытия", "price_from": 50},
+      {"category": "Дизайн", "name": "Дизайн, 1 ноготь", "price_from": 3},
+      {"category": "Дизайн", "name": "Снятие чужого покрытия", "price_from": 10}
+    ]
+  },
+  "timezone": "Europe/Minsk",
+  "api_port": 8823
+}

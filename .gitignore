@@ -1,0 +1,9 @@
+reference/
+.DS_Store
+.env
+*.db
+__pycache__/
+.venv/
+.pytest_cache/
+bot/data/
+node_modules/

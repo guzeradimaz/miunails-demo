@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miu Nails - ногтевая студия на Макаёнка 12В (демо-концепт)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Демо-концепт сайта ногтевой студии Miu Nails, Минск, ул. Макаёнка 12В, цокольный этаж: цены, работы, как найти вход, онлайн-запись.">
+<meta name="theme-color" content="#F3F4EF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5D50'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23FFF' font-family='Georgia'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:76px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-head);font-weight:500;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+section{padding:44px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h2{font-size:30px;margin-bottom:8px}
+.lead{color:var(--text2);font-size:16px}
+.btn-sm{height:40px;width:auto;padding:0 16px;font-size:14px;border-radius:10px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(243,244,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:600 21px/1 var(--font-head)}
+.demo-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:var(--powder);color:var(--accent-2);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+nav{display:none;gap:22px;margin-left:auto;font-size:14.5px;color:var(--text2)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+.bar>.btn{margin-left:auto}
+@media (min-width:860px){nav{display:flex}.bar>.btn{margin-left:8px}}
+
+/* hero */
+.hero{padding:28px 0 36px}
+.hero-grid{display:grid;gap:24px}
+.hero h1{font-size:38px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;color:var(--text2)}
+.chip b{color:var(--text)}
+.cta{display:grid;gap:10px;max-width:420px}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-photo{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--powder);position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo .tag{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:10px;align-items:center;background:var(--surface);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.hero-photo .tag i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--powder);display:grid;place-items:center;flex:none}
+.hero-photo .tag small{display:block;color:var(--muted);font-size:12px}
+@media (min-width:860px){.hero-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px}.hero h1{font-size:54px}.hero{padding:56px 0}}
+
+/* route */
+.route{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;margin:20px calc(-1*var(--pad)) 0;padding:0 var(--pad) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.route::-webkit-scrollbar{display:none}
+.route .step{scroll-snap-align:start}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.step div{padding:12px 14px;display:flex;gap:10px;align-items:center}
+.step b.n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.step small{display:block;color:var(--muted);font-size:12.5px}
+.find-row{display:grid;gap:12px;margin-top:12px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:260px;background:var(--powder)}
+.map iframe{width:100%;height:100%;border:0}
+.find-info{display:grid;gap:10px;align-content:start}
+.note-box{padding:14px 16px;border-radius:var(--r);background:var(--powder-2);border:1px dashed var(--accent);font-size:14.5px;color:var(--text2)}
+@media (min-width:760px){.route{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:20px 0 0;padding:0;overflow:visible}.find-row{grid-template-columns:1.4fr 1fr}}
+
+/* prices */
+.prices{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cat{padding:10px 16px;background:var(--powder-2);border-bottom:1px solid var(--line);font:500 18px/1.2 var(--font-head);color:var(--accent-2)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-weight:500;flex:1}
+.row .p{font-weight:700;white-space:nowrap}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.work{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--powder);border:1px dashed var(--accent);display:flex;align-items:flex-end}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.work span{position:relative;margin:8px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92);font-size:12px;color:var(--text2)}
+@media (min-width:760px){.works{grid-template-columns:repeat(3,1fr);gap:12px}}
+
+/* club */
+.club{background:var(--powder-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.club-grid{display:grid;gap:20px}
+.loyal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.loyal .t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.loyal .t b{font:500 20px/1 var(--font-head)}
+.loyal .t span{color:var(--muted);font-size:13px}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted)}
+.stamps i.on{background:var(--accent);border:2px solid var(--accent);color:#fff}
+.stamps i.gift{border-color:var(--accent);color:var(--accent);font-weight:700}
+.ticks{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:26px;color:var(--text2)}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+@media (min-width:860px){.club-grid{grid-template-columns:1fr 1fr;align-items:center;gap:48px}}
+
+/* contacts + footer */
+.contacts{display:grid;gap:10px;max-width:520px}
+.line{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.line small{display:block;color:var(--muted);font-size:12.5px}
+.line a{font-weight:600;text-decoration:none}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{padding:24px 0 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p+p{margin-top:6px}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line)}
+.demo-bar .in{max-width:1100px;margin:0 auto;padding:10px var(--pad);display:flex;gap:12px;align-items:center}
+.demo-bar p{flex:1;font-size:12.5px;color:var(--text2);line-height:1.3}
+.demo-bar .btn{width:auto;height:44px;padding:0 18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>Miu Nails</b><span class="demo-badge">Демо-версия</span></a>
+    <nav>
+      <a href="#find">Как найти</a>
+      <a href="#price">Цены</a>
+      <a href="#works">Работы</a>
+      <a href="#club">Карта клиента</a>
+    </nav>
+    <a class="btn btn-sm" data-book href="#">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Минск · ул. Макаёнка 12В</p>
+        <h1>Маникюр и педикюр <em>на Макаёнка</em></h1>
+        <p class="lead">Онлайн-запись за минуту. Как найти вход - ниже, по фото.</p>
+        <div class="chips">
+          <span class="chip"><b>81</b> отзыв на Яндекс Картах</span>
+          <span class="chip">цокольный этаж</span>
+        </div>
+        <div class="cta">
+          <a class="btn" data-book href="#">Записаться онлайн</a>
+          <div class="cta-row">
+            <a class="btn viber" href="viber://chat?number=%2B375292103949">Viber</a>
+            <a class="btn ghost" href="#find">Как найти</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../img/hero.jpg" alt="Матовое покрытие (фото-пример)" width="1280" height="1125">
+        <div class="tag"><i>📍</i><div><b>Вход с торца, спуск в цоколь</b><small>маршрут по фото - в блоке «Как найти»</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="find">
+    <div class="wrap">
+      <p class="eyebrow">Как нас найти</p>
+      <h2>Три фото до двери</h2>
+      <p class="lead">Мы в цоколе, вход не с улицы. Листайте фото →</p>
+      <div class="route">
+        <figure class="step" style="margin:0"><img src="../img/route/route-1.jpg" alt="Шаг 1: вход с торца (заглушка)" loading="lazy"><div><b class="n">1</b><span>Вход с торца дома<small>фото-заглушка</small></span></div></figure>
+        <figure class="step" style="margin:0"><img src="../img/route/route-2.jpg" alt="Шаг 2: спуск в цоколь (заглушка)" loading="lazy"><div><b class="n">2</b><span>Спуск в цокольный этаж<small>фото-заглушка</small></span></div></figure>
+        <figure class="step" style="margin:0"><img src="../img/route/route-3.jpg" alt="Шаг 3: дверь студии (заглушка)" loading="lazy"><div><b class="n">3</b><span>Дверь студии<small>фото-заглушка</small></span></div></figure>
+      </div>
+      <div class="find-row">
+        <div class="map">
+          <iframe title="Карта: Минск, ул. Макаёнка 12В" loading="lazy" allowfullscreen
+            src="https://yandex.by/map-widget/v1/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%91%D0%BD%D0%BA%D0%B0%2012%D0%92&amp;z=16"></iframe>
+        </div>
+        <div class="find-info">
+          <div class="note-box">Этот же маршрут бот присылает в Viber сразу после записи.</div>
+          <a class="btn" href="https://yandex.by/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%91%D0%BD%D0%BA%D0%B0%2012%D0%92" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+          <a class="btn ghost" href="tel:+375292103949">Позвонить, если заблудились</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <p class="eyebrow">Услуги</p>
+      <h2>Цены</h2>
+      <div class="prices" id="priceList"></div>
+      <p class="note">Цены примерные (демо), точные уточняйте у мастера.</p>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <p class="eyebrow">Портфолио</p>
+      <h2>Наши работы</h2>
+      <p class="lead">Сюда - свежие работы из Instagram.</p>
+      <div class="works">
+        <div class="work"><img src="../img/art.jpg" alt="" loading="lazy"><span>сюда - из Instagram</span></div>
+        <div class="work"><img src="../img/hero.jpg" alt="" loading="lazy"><span>сюда - из Instagram</span></div>
+        <div class="work"><img src="../img/polish.jpg" alt="" loading="lazy"><span>сюда - из Instagram</span></div>
+        <div class="work"><img src="../img/mani.jpg" alt="" loading="lazy"><span>сюда - из Instagram</span></div>
+        <div class="work"><span>сюда - из Instagram</span></div>
+        <div class="work"><span>сюда - из Instagram</span></div>
+      </div>
+      <a class="btn ghost" style="margin-top:14px;max-width:420px" href="https://instagram.com/miunails_studio" target="_blank" rel="noopener">@miunails_studio</a>
+    </div>
+  </section>
+
+  <section id="club" class="club">
+    <div class="wrap club-grid">
+      <div>
+        <p class="eyebrow">Клуб Miu Nails в Viber</p>
+        <h2>Каждый 6-й визит - <em>со скидкой</em></h2>
+        <ul class="ticks">
+          <li>Карта визитов в Viber</li>
+          <li>Напомним о коррекции через 3 недели</li>
+          <li>Маршрут до двери сразу после записи</li>
+        </ul>
+        <a class="btn viber" href="../bot/" target="_top">Вступить в клуб в Viber</a>
+      </div>
+      <div class="loyal" aria-label="Пример карты: 4 из 6">
+        <div class="t"><b>Карта: 4 из 6</b><span>скидка 15% (демо)</span></div>
+        <div class="stamps"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i>5</i><i class="gift">%</i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <p class="eyebrow">Контакты</p>
+      <h2>Запись и вопросы</h2>
+      <div class="contacts">
+        <div class="line"><div>📍</div><div><small>Адрес</small>Минск, ул. Макаёнка 12В, цокольный этаж</div></div>
+        <div class="line"><div>📞</div><div><small>Телефон, Viber, Telegram</small><a href="tel:+375292103949">+375 29 210-39-49</a></div></div>
+        <a class="btn" data-book href="#">Записаться онлайн</a>
+        <div class="btn-grid">
+          <a class="btn viber" href="viber://chat?number=%2B375292103949">Viber</a>
+          <a class="btn ghost" href="https://instagram.com/miunails_studio" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Демо-концепт, не официальный сайт. Цены и фото примерные.</p>
+    <p>Дмитрий Гузерчук · <a href="https://guzerchuk.site">guzerchuk.site</a> · <a href="../img/CREDITS.txt">фото: Wikimedia Commons</a> · карта © Яндекс</p>
+  </div>
+</footer>
+
+<div class="demo-bar">
+  <div class="in">
+    <p><b>Демо-версия</b><br>демо-концепт, не официальный сайт</p>
+    <a class="btn" data-book href="#">Записаться</a>
+  </div>
+</div>
+
+<script>
+// Онлайн-запись студии (dikidi) и примерные цены - те же, что в bot/config.json
+const BOOKING_URL = "https://dikidi.ru/2104804";
+const SERVICES = [
+  {cat:"Маникюр", name:"Маникюр без покрытия", price:30},
+  {cat:"Маникюр", name:"Маникюр с покрытием гель-лак", price:50},
+  {cat:"Маникюр", name:"Укрепление + покрытие", price:60},
+  {cat:"Маникюр", name:"Наращивание", price:80},
+  {cat:"Маникюр", name:"Коррекция наращивания", price:65},
+  {cat:"Педикюр", name:"Педикюр с покрытием", price:65},
+  {cat:"Педикюр", name:"Педикюр без покрытия", price:50},
+  {cat:"Дизайн", name:"Дизайн, 1 ноготь", price:3},
+  {cat:"Дизайн", name:"Снятие чужого покрытия", price:10}
+];
+let cat = "";
+document.getElementById("priceList").innerHTML = SERVICES.map(s => {
+  const head = s.cat !== cat ? `<div class="cat">${(cat = s.cat)}</div>` : "";
+  return head + `<div class="row"><b>${s.name}</b><span class="p">от ${s.price} BYN</span></div>`;
+}).join("");
+document.querySelectorAll("[data-book]").forEach(a => { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
+</script>
+</body>
+</html>

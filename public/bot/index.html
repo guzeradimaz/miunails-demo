@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miu Nails · Viber-бот клуба (демо)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Демо-концепт Viber-бота для Miu Nails: маршрут до двери по фото, карта визитов, оценка после визита, напоминание о коррекции и «мы скучаем».">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+:root{
+  --vb:#7360F2; --vb-2:#5E4BD8; --vb-soft:#ECE8FF;
+  --chat:#F4F2F9; --in:#FFFFFF; --out:#E3DCFF; --kbd:#E9E7F0; --vtext:#1B1A22; --vmuted:#8D8A99;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{overflow-x:hidden;background:var(--bg);color:var(--text);font:400 15px/1.4 var(--font);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:inherit}
+
+.ribbon{flex:none;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:6px var(--pad);background:var(--surface2);
+  border-bottom:1px solid var(--line);font-size:12px;color:var(--text2);text-align:center}
+.ribbon a{color:var(--accent);font-weight:600;text-decoration:none}
+.tools{flex:none;display:flex;flex-direction:column;gap:8px;padding:8px var(--pad)}
+.tools .r{display:flex;gap:8px;align-items:center;justify-content:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1;min-width:0;max-width:330px}
+.seg button{flex:1;height:34px;border:0;border-radius:9px;background:transparent;color:var(--text2);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--vb);color:#fff}
+.seg .badge{display:none;margin-left:5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#E5484D;color:#fff;font:700 10px/16px var(--font)}
+.seg .badge.show{display:inline-block}
+.play{height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.play.stop{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.time{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap}
+.time button{height:34px;padding:0 10px;border-radius:10px;border:1px dashed var(--accent);background:var(--surface);color:var(--accent-2);font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.time button:disabled{opacity:.4;cursor:default}
+.time .now{font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:480px){.time .now{display:none}.time button{padding:0 9px;font-size:12px}.ribbon a,.ribbon .au{display:none}}
+.time .reset{border-style:solid;border-color:var(--line);color:var(--text2)}
+
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;gap:48px;padding:0 0 0}
+.aside{display:none}
+.phone{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--chat);max-width:520px;position:relative;
+  border-top:1px solid #DDD9E8}
+
+/* Viber chat */
+.vhead{flex:none;display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;background:#fff;border-bottom:1px solid #E6E3EE;color:var(--vtext)}
+.vhead .back{color:var(--vb);font-size:22px;line-height:1}
+.ava{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--font-head);flex:none}
+.vhead b{display:block;font-size:15px}
+.vhead small{display:flex;align-items:center;gap:4px;color:var(--vmuted);font-size:12px}
+.vhead small i{font-style:normal;background:var(--vb);color:#fff;border-radius:4px;padding:0 4px;font-size:10px;font-weight:700}
+.vhead .vlogo{margin-left:auto;width:26px;height:26px;color:var(--vb)}
+.chat{flex:1;min-height:0;overflow-y:auto;padding:12px 10px 8px;display:flex;flex-direction:column;gap:6px;color:var(--vtext);
+  background-image:radial-gradient(rgba(115,96,242,.06) 1px,transparent 1px);background-size:18px 18px}
+.sys{align-self:center;max-width:90%;text-align:center;font-size:12px;color:var(--vmuted);background:rgba(255,255,255,.8);border-radius:10px;padding:4px 10px;margin:4px 0}
+.sys.day{font-weight:600;color:var(--vb-2)}
+.m{max-width:84%;padding:8px 11px 6px;border-radius:14px;background:var(--in);white-space:pre-line;font-size:14.5px;align-self:flex-start;border-top-left-radius:4px;
+  animation:pop .18s ease-out}
+.m.me{align-self:flex-end;background:var(--out);border-top-left-radius:14px;border-top-right-radius:4px}
+.m small{display:block;text-align:right;font-size:10.5px;color:var(--vmuted);margin-top:2px}
+.m.pic{padding:4px 4px 6px}
+.m.pic img{display:block;width:230px;max-width:100%;border-radius:10px}
+.m.pic span{display:block;padding:6px 6px 0}
+.m b{font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;background:var(--in);border-radius:14px;padding:10px 12px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#B9B4CC;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.3}}
+
+.kbd{flex:none;background:var(--kbd);padding:6px;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-height:40%;overflow-y:auto}
+.kbd:empty{display:none}
+.kbd button,.kbd a{height:42px;border:0;border-radius:8px;background:var(--vb);color:#fff;font-size:13.5px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;text-decoration:none;line-height:1.15}
+.kbd button:hover,.kbd a:hover{background:var(--vb-2)}
+.kbd .hl{outline:3px solid #FFC83D;outline-offset:-3px}
+.input{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border-top:1px solid #E6E3EE}
+.input input{flex:1;height:38px;border:1px solid #E1DEEA;border-radius:19px;padding:0 14px;font:inherit;font-size:14px;color:var(--vtext);background:#fff;min-width:0}
+.input button{width:38px;height:38px;border-radius:50%;border:0;background:var(--vb);color:#fff;cursor:pointer;flex:none;font-size:16px}
+.toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--text);color:#fff;font-size:12.5px;padding:8px 12px;border-radius:10px;
+  opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:5}
+.toast.show{opacity:1}
+
+@media (min-width:900px){
+  .stage{padding:6px 24px 24px;align-items:center}
+  .aside{display:block;width:320px;flex:none}
+  .aside .kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .aside h1{font:500 30px/1.12 var(--font-head);margin:0 0 12px}
+  .aside p{color:var(--text2);margin:0 0 16px;font-size:14.5px}
+  .aside ol{margin:0;padding:0;list-style:none;counter-reset:s}
+  .aside li{counter-increment:s;position:relative;padding:0 0 10px 32px;color:var(--text2);font-size:14px}
+  .aside li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--powder);color:var(--accent-2);font:700 12px/22px var(--font);text-align:center}
+  .phone{flex:none;width:390px;height:min(780px,100%);border:10px solid #1C1B22;border-radius:44px;overflow:hidden;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><span>Демо-концепт, не официальный бот Miu Nails<span class="au"> · Дмитрий Гузерчук</span></span><a href="../">← к предложению</a></div>
+
+<div class="tools">
+  <div class="r">
+    <div class="seg" role="tablist">
+      <button class="on" data-view="client">Клиентка<span class="badge" id="bClient"></span></button>
+      <button data-view="owner">Владелица<span class="badge" id="bOwner"></span></button>
+    </div>
+    <button class="play" id="play">▶ Сценарий</button>
+  </div>
+  <div class="time">
+    <span class="now" id="now"></span>
+    <button data-skip="2h">+2 часа</button>
+    <button data-skip="3w">+3 недели</button>
+    <button data-skip="50d">+50 дней</button>
+    <button class="reset" id="reset" title="Начать заново">↺</button>
+  </div>
+</div>
+
+<div class="stage">
+  <aside class="aside">
+    <div class="kicker">Viber-бот · Miu Nails</div>
+    <h1>Клиентка находит дверь и возвращается</h1>
+    <p>Работает рядом с вашей записью в dikidi, не вместо неё.</p>
+    <ol>
+      <li>После записи - 3 фото до двери</li>
+      <li>Через 2 часа - оценка, 5 → отзыв на Яндексе</li>
+      <li>Карта: каждый 6-й визит со скидкой</li>
+      <li>Через 3 недели - «пора на коррекцию»</li>
+      <li>Не была 45+ дней - «мы скучаем»</li>
+    </ol>
+  </aside>
+
+  <div class="phone">
+    <div class="vhead">
+      <span class="back">‹</span>
+      <div class="ava">M</div>
+      <div><b id="title">Miu Nails</b><small><i>БОТ</i><span id="sub">Viber</span></small></div>
+      <svg class="vlogo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.9 2 3 5.4 3 10c0 2.6 1.3 4.9 3.4 6.4V21l3.6-2.2c.6.1 1.3.2 2 .2 5.1 0 9-3.4 9-8s-3.9-9-9-9zm4.1 11.4-.6.6c-.6.6-1.6.5-3.3-.6-1.1-.8-2.2-1.9-3-3-1.1-1.7-1.2-2.7-.6-3.3l.6-.6c.3-.3.8-.3 1 0l.9 1.2c.2.3.2.7-.1 1l-.4.4c.3.7 1.5 1.9 2.2 2.2l.4-.4c.3-.3.7-.3 1-.1l1.2.9c.3.2.3.7 0 1z"/></svg>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="chat" id="chat"></div>
+    <div class="kbd" id="kbd"></div>
+    <form class="input" id="form"><input id="inp" placeholder="Сообщение" autocomplete="off"><button aria-label="Отправить">➤</button></form>
+  </div>
+</div>
+
+<script>
+// ===== данные (те же, что в bot/config.json, «демо») =====
+const CFG = {
+  name: "Miu Nails",
+  address: "Минск, ул. Макаёнка 12В, цокольный этаж",
+  phone: "+375 29 210-39-49",
+  booking: "https://dikidi.ru/2104804",
+  maps: "https://yandex.by/maps/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%91%D0%BD%D0%BA%D0%B0%2012%D0%92",
+  review: "https://yandex.by/maps/?text=Miu%20Nails%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%91%D0%BD%D0%BA%D0%B0%2012%D0%92",
+  instagram: "https://instagram.com/miunails_studio",
+  viber: "viber://chat?number=%2B375292103949",
+  every: 6, discount: 15, rateH: 2, corrD: 21, winbackD: 45,
+  bonus: "-10% на любую услугу до конца месяца",
+  route: [
+    ["../img/route/route-1.jpg", "1/3 Вход с торца дома."],
+    ["../img/route/route-2.jpg", "2/3 Спуск в цокольный этаж."],
+    ["../img/route/route-3.jpg", "3/3 Дверь студии. Не нашли - позвоните, встретим."]
+  ]
+};
+const START = new Date(2026, 11, 7, 12, 0).getTime();
+const H = 3600e3, D = 24 * H;
+// условная база (как seed.py): [имя, дней назад последний визит, визитов, в боте]
+const SEED = [
+  ["Клиентка 01 (демо)", 3, 5, 0], ["Клиентка 02 (демо)", 1, 2, 0], ["Клиентка 03 (демо)", 12, 3, 0],
+  ["Клиентка 04 (демо)", 52, 3, 1], ["Клиентка 05 (демо)", 64, 1, 0], ["Клиентка 06 (демо)", 6, 7, 0],
+  ["Клиентка 07 (демо)", 18, 1, 0], ["Клиентка 08 (демо)", 80, 2, 1], ["Клиентка 09 (демо)", 9, 2, 0],
+  ["Клиентка 10 (демо)", 47, 4, 0], ["Клиентка 11 (демо)", 25, 2, 0], ["Клиентка 12 (демо)", 2, 1, 0]
+];
+
+// ===== состояние =====
+let S;
+function fresh(){
+  S = { now: START, view: "client", joined: false, visits: [], bonus: null, state: null,
+        wbPending: false, wbSent: false, feedback: [], unread: {client: 0, owner: 0},
+        chats: {client: [], owner: []}, kbd: {client: [], owner: []},
+        seed: SEED.map(([n, d, v, sub]) => ({name: n, last: START - d * D - 3 * H, visits: v, sub: !!sub})) };
+}
+const $ = id => document.getElementById(id);
+const chatEl = $("chat"), kbdEl = $("kbd");
+const fmtT = t => new Date(t).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"});
+const fmtD = t => new Date(t).toLocaleDateString("ru-RU", {day: "numeric", month: "long"});
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+const days = t => Math.floor((S.now - t) / D);
+const progress = n => n === 0 ? 0 : (n - 1) % CFG.every + 1;
+
+// ===== вывод =====
+function push(who, item){
+  item.t = S.now;
+  S.chats[who].push(item);
+  if (item.kb !== undefined) S.kbd[who] = item.kb;
+  if (who !== S.view && !item.me) { S.unread[who]++; }
+  if (who === S.view) renderAppend(item);
+  badges();
+}
+function bot(who, text, kb, img){ push(who, {text, kb, img}); }
+function me(who, text){ push(who, {text, me: true}); }
+function sys(who, text, day){ push(who, {sys: text, day}); }
+
+function itemEl(it){
+  const el = document.createElement("div");
+  if (it.sys){ el.className = "sys" + (it.day ? " day" : ""); el.textContent = it.sys; return el; }
+  el.className = "m" + (it.me ? " me" : "") + (it.img ? " pic" : "");
+  if (it.img){ const im = new Image(); im.src = it.img; im.alt = ""; el.appendChild(im); const s = document.createElement("span"); s.textContent = it.text; el.appendChild(s); }
+  else el.textContent = it.text;
+  const t = document.createElement("small"); t.textContent = fmtT(it.t); el.appendChild(t);
+  return el;
+}
+function renderAppend(it){ chatEl.appendChild(itemEl(it)); renderKbd(); scroll(); }
+function render(){
+  chatEl.innerHTML = "";
+  S.chats[S.view].forEach(it => chatEl.appendChild(itemEl(it)));
+  renderKbd(); scroll();
+  $("title").textContent = S.view === "owner" ? "Miu Nails · владелица" : "Miu Nails";
+  $("sub").textContent = S.view === "owner" ? "Viber · режим владелицы" : "Viber";
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.view === S.view));
+  $("now").textContent = fmtD(S.now) + ", " + fmtT(S.now);
+  badges();
+}
+function scroll(){ requestAnimationFrame(() => chatEl.scrollTop = chatEl.scrollHeight); }
+function renderKbd(){
+  kbdEl.innerHTML = "";
+  (S.kbd[S.view] || []).forEach(row => {
+    const span = Math.max(1, Math.floor(6 / row.length));
+    row.forEach(b => {
+      const el = document.createElement(b.url ? "a" : "button");
+      el.textContent = b.t; el.style.gridColumn = "span " + span;
+      if (b.url){ el.href = b.url; el.target = "_blank"; el.rel = "noopener"; }
+      else { el.type = "button"; el.dataset.act = b.a; el.onclick = () => act(b.a, b.t); }
+      kbdEl.appendChild(el);
+    });
+  });
+}
+function badges(){
+  ["client", "owner"].forEach(w => {
+    const b = $(w === "client" ? "bClient" : "bOwner");
+    if (w === S.view) S.unread[w] = 0;
+    b.textContent = S.unread[w]; b.classList.toggle("show", S.unread[w] > 0);
+  });
+}
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("show"), 2200); }
+function setView(v){ S.view = v; render(); }
+
+// ===== клавиатуры =====
+const MENU = [[{t: "📍 Как нас найти", a: "route"}, {t: "💳 Моя карта", a: "card"}], [{t: "📅 Записаться онлайн", url: CFG.booking}], [{t: "📞 Связаться", a: "contacts"}]];
+const ADMIN = [[{t: "👥 Клиентки", a: "adm:clients"}, {t: "💤 Давно не были", a: "adm:away"}], [{t: "✅ Отметить визит", a: "adm:visit"}, {t: "➕ Новая клиентка", a: "adm:add"}], [{t: "📊 Статистика", a: "adm:stats"}]];
+const BACK = [{t: "‹ В меню", a: "menu"}], ABACK = [{t: "‹ В меню", a: "adm:menu"}];
+
+// ===== клиентка =====
+function cardText(){
+  const n = S.visits.length, p = progress(n), left = CFG.every - p;
+  let s = `Карта ${CFG.name}: ${p} из ${CFG.every}\n` + "●".repeat(p) + "○".repeat(CFG.every - p) + "\n";
+  if (p === CFG.every) s += `${CFG.every}-й визит - со скидкой ${CFG.discount}%. Новая карта со следующего.`;
+  else if (left === 1) s += `Следующий визит - со скидкой ${CFG.discount}%!`;
+  else s += `Ещё ${left} ${plural(left, "визит", "визита", "визитов")} до скидки ${CFG.discount}%.`;
+  if (S.bonus) s += `\nВаш бонус: ${S.bonus}.`;
+  return s;
+}
+function sendRoute(){
+  bot("client", CFG.address + ".\nТри фото от торца дома до двери:");
+  CFG.route.forEach(([img, cap], i) => bot("client", cap, i === 2 ? [[{t: "🗺 Открыть в Яндекс.Картах", url: CFG.maps}], [{t: "📞 Позвонить", a: "contacts"}, ...BACK]] : undefined, img));
+}
+function sendCard(){ bot("client", cardText(), [[{t: "📅 Записаться онлайн", url: CFG.booking}], BACK]); }
+
+function start(){
+  sys("client", fmtD(S.now), true);
+  sys("client", "Клиентка записалась в dikidi и отсканировала QR на ресепшене");
+  bot("client", `Здравствуйте! Это бот ${CFG.name}.\nПодскажем дорогу до двери, будем копить визиты на карте и напомним о коррекции.\nПоделитесь номером, чтобы найти вашу запись.`,
+      [[{t: "📱 Поделиться номером", a: "phone"}]]);
+  sys("owner", fmtD(S.now), true);
+  bot("owner", "Панель Miu Nails\nСюда приходят новые подписки, оценки и предложения рассылок.", ADMIN);
+  S.unread.owner = 0; badges();
+}
+
+function recordVisit(){
+  S.visits.push({at: S.now, rate: false, rated: 0, corr: false});
+  const n = S.visits.length, p = progress(n), disc = n % CFG.every === 0;
+  let s = `✅ Визит записан: Анна, карта ${p} из ${CFG.every}.`;
+  if (disc) s += `\n💸 ${CFG.every}-й визит: скидка ${CFG.discount}% на этот визит.`;
+  if (S.bonus){ s += `\n🎁 У неё бонус: ${S.bonus}. Учтите и считайте использованным.`; S.bonus = null; }
+  s += `\nЧерез ${CFG.rateH} ч бот попросит оценку.`;
+  bot("owner", s, [ABACK]);
+}
+
+function act(a, label){
+  if (a !== "phone") me(S.view, label.replace(/^[^\wА-Яа-яЁё0-9+]+/, "").trim() || label);
+  if (a === "phone"){
+    me("client", "📱 +375 29 ••• •• 33");
+    S.joined = true;
+    later(() => {
+      bot("client", `Готово, Анна! Вы в клубе ${CFG.name}.\nСначала - как нас найти, вход не с улицы:`);
+      sendRoute(); sendCard();
+      bot("owner", "🔔 Анна (+375 29 ••• •• 33) подписалась на бота в Viber.");
+    });
+    return;
+  }
+  if (a === "menu") return later(() => bot("client", `${CFG.name} · ул. Макаёнка 12В, цокольный этаж\nЧем помочь?`, MENU));
+  if (a === "route") return later(sendRoute);
+  if (a === "card") return later(sendCard);
+  if (a === "contacts") return later(() => bot("client", `${CFG.address}\nТелефон, Viber, Telegram: ${CFG.phone}\nInstagram: @miunails_studio`,
+      [[{t: "💬 Viber", url: CFG.viber}, {t: "📷 Instagram", url: CFG.instagram}], BACK]));
+  if (a.startsWith("rate:")){
+    const n = +a.split(":")[1], v = S.visits[S.visits.length - 1];
+    if (!v || v.rated) return later(() => bot("client", "Эта оценка уже неактуальна."));
+    v.rated = n;
+    if (n >= 4) return later(() => {
+      bot("client", "Спасибо! Нам очень приятно.\nЕсли не сложно - оставьте пару слов на Яндекс.Картах, это помогает новым клиенткам найти нас.",
+          [[{t: "⭐ Оставить отзыв на Яндекс.Картах", url: CFG.review}]]);
+      sendCard();
+    });
+    S.state = "feedback";
+    return later(() => {
+      bot("client", "Жаль, что не всё понравилось.\nНапишите, что пошло не так. Это прочитает только владелица, публично ничего не появится.",
+          [[{t: "«Долго ждала у двери» (пример)", a: "fb:Долго ждала у двери, не сразу нашла вход"}]]);
+      bot("owner", `⚠️ Анна (+375 29 ••• •• 33) поставила ${n} из 5. Ждём, что напишет.`);
+    });
+  }
+  if (a.startsWith("fb:")) return feedback(a.slice(3));
+  // ----- владелица -----
+  if (a === "adm:menu") return later(() => bot("owner", "Панель Miu Nails", ADMIN));
+  if (a === "adm:clients") return later(() => bot("owner", clientsText(), [ABACK]));
+  if (a === "adm:away") return later(() => { const t = awayText(); bot("owner", t.text, t.kb); });
+  if (a === "adm:stats") return later(() => bot("owner", statsText(), [[{t: "💤 Давно не были", a: "adm:away"}], ABACK]));
+  if (a === "adm:add") return later(() => bot("owner", "Имя клиентки?\n(в демо: пример ответа)", [[{t: "Ольга, 33 444-55-66", a: "adm:added"}], ABACK]));
+  if (a === "adm:added") return later(() => bot("owner", "Добавлена: Ольга, +375 33 444-55-66.\nОтправьте ей ссылку - бот сразу пришлёт маршрут до двери:\nviber://pa?chatURI=miunails&context=c13", [ABACK]));
+  if (a === "adm:visit") return later(() => bot("owner", "Телефон клиентки или последние 4 цифры:", [[{t: "Анна ••33", a: "adm:visit_ok"}, {t: "Клиентка 04", a: "adm:visit_seed"}], ABACK]));
+  if (a === "adm:visit_ok"){ if (!S.joined) return later(() => bot("owner", "Анна ещё не в боте: начните с вкладки «Клиентка».", [ABACK])); return later(recordVisit); }
+  if (a === "adm:visit_seed") return later(() => { const c = S.seed[3]; c.visits++; c.last = S.now; bot("owner", `✅ Визит записан: ${c.name}, карта ${progress(c.visits)} из ${CFG.every}.`, [ABACK]); });
+  if (a === "adm:wb_new") return later(proposeWinback);
+  if (a === "adm:wb_send") return later(sendWinback);
+  if (a === "adm:wb_skip"){ S.wbPending = false; return later(() => bot("owner", "Хорошо, не отправляем.", [ABACK])); }
+}
+function feedback(text){
+  S.state = null;
+  if (S.view === "client") {} // сообщение уже показано
+  later(() => {
+    bot("client", "Спасибо, передали владелице. Она свяжется с вами.", [BACK]);
+    S.feedback.push(text);
+    bot("owner", `🔒 Отзыв не для публики\nАнна, +375 29 ••• •• 33, оценка ${S.visits[S.visits.length - 1].rated}:\n«${text}»`);
+  });
+}
+
+// ===== списки владелицы =====
+function allClients(){
+  const list = S.seed.map(c => ({...c}));
+  if (S.joined) list.push({name: "Анна", last: S.visits.length ? S.visits[S.visits.length - 1].at : null, visits: S.visits.length, sub: true, anna: true});
+  return list;
+}
+function clientsText(){
+  const l = allClients().sort((a, b) => (b.last || Infinity) - (a.last || Infinity));
+  return `Клиентки: ${l.length}\n` + l.slice(0, 10).map(c => {
+    const d = c.last == null ? "ещё не была" : days(c.last) === 0 ? "сегодня" : days(c.last) + " дн. назад";
+    return `• ${c.name} - ${progress(c.visits)} из ${CFG.every}, ${d}, ${c.sub ? "Viber" : "нет в боте"}`;
+  }).join("\n") + (l.length > 10 ? `\n…и ещё ${l.length - 10}` : "");
+}
+function away(){ return allClients().filter(c => c.last != null && days(c.last) >= CFG.winbackD).sort((a, b) => a.last - b.last); }
+function awayText(){
+  const l = away();
+  if (!l.length) return {text: `Все были за последние ${CFG.winbackD} дней 👍`, kb: [ABACK]};
+  const subs = l.filter(c => c.sub).length;
+  return {text: `Не были ${CFG.winbackD}+ дней: ${l.length}\n` + l.map(c => `• ${c.name} - ${days(c.last)} дн.${c.sub ? "" : " (нет в боте)"}`).join("\n"),
+          kb: [...(subs ? [[{t: `💌 «Мы скучаем» (${subs})`, a: "adm:wb_new"}]] : []), ABACK]};
+}
+function statsText(){
+  const l = allClients(), vis = l.reduce((s, c) => s + c.visits, 0);
+  const rated = S.visits.filter(v => v.rated).map(v => v.rated);
+  const ratings = [5, 5, 4, 5, 5, 2, 5, 4, ...rated];
+  const avg = (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1);
+  const ret = Math.round(100 * l.filter(c => c.visits >= 2).length / l.filter(c => c.visits).length);
+  return `📊 ${CFG.name} (демо-база)\nКлиенток: ${l.length}, в боте: ${l.filter(c => c.sub).length}\nВизитов всего: ${vis}\nВернулись повторно: ${ret}%\n` +
+         `Оценок: ${ratings.length}, средняя ${avg}\nПозвали на Яндекс: ${ratings.filter(r => r >= 4).length}, жалоб лично вам: ${1 + S.feedback.length}\nНе были ${CFG.winbackD}+ дней: ${away().length}`;
+}
+function proposeWinback(){
+  const l = away().filter(c => c.sub);
+  if (!l.length) return bot("owner", "Некому отправлять: из давно не бывших никто не подписан на бота.", [ABACK]);
+  S.wbPending = true;
+  bot("owner", `💤 ${l.length} ${plural(l.length, "клиентка не была", "клиентки не были", "клиенток не были")} ${CFG.winbackD}+ дней:\n` +
+      l.map(c => `• ${c.name} - ${days(c.last)} дн.`).join("\n") + `\nОтправить «Мы скучаем» с бонусом «${CFG.bonus}»?`,
+      [[{t: "✅ Отправить", a: "adm:wb_send"}, {t: "Не сейчас", a: "adm:wb_skip"}]]);
+}
+function sendWinback(){
+  if (!S.wbPending) return bot("owner", "Эта рассылка уже обработана.", [ABACK]);
+  S.wbPending = false;
+  const l = away().filter(c => c.sub);
+  bot("owner", `Отправлено: ${l.length} ${plural(l.length, "клиентке", "клиенткам", "клиенткам")}.`, [ABACK]);
+  if (l.some(c => c.anna)){
+    S.bonus = CFG.bonus;
+    bot("client", `Мы скучаем! Давно вас не видели.\nДарим ${CFG.bonus}.\nЗапишитесь, когда удобно.`,
+        [[{t: "📅 Записаться онлайн", url: CFG.booking}], [{t: "💳 Моя карта", a: "card"}]]);
+    toast("Анне ушло «Мы скучаем» - вкладка «Клиентка»");
+  }
+}
+
+// ===== время =====
+function shift(ms){
+  S.now += ms;
+  const ds = fmtD(S.now);
+  ["client", "owner"].forEach(w => sys(w, ds + " · прошло " + (ms >= D ? Math.round(ms / D) + " дн." : Math.round(ms / H) + " ч"), true));
+}
+function skip(k){
+  if (!S.joined){ toast("Сначала нажмите «Поделиться номером»"); hl("phone"); return; }
+  if (k === "2h"){
+    const last = S.visits[S.visits.length - 1];
+    if (!last || last.rate){
+      sys("owner", "Владелица отметила визит после маникюра");
+      recordVisit();
+    }
+    shift(CFG.rateH * H + 5 * 60e3);
+    const v = S.visits[S.visits.length - 1]; v.rate = true;
+    bot("client", "Спасибо, что были у нас! Понравилось?\nОцените визит от 1 до 5.", [[1, 2, 3, 4, 5].map(i => ({t: String(i), a: "rate:" + i}))]);
+    if (S.view !== "client") toast("Клиентке пришла просьба оценить визит");
+  }
+  if (k === "3w"){
+    if (!S.visits.length) recordVisit();
+    const v = S.visits[S.visits.length - 1]; v.rate = true;
+    const target = v.at + CFG.corrD * D;
+    shift(Math.max(target - S.now, 60e3));
+    if (!v.corr && days(v.at) < CFG.winbackD){
+      v.corr = true;
+      const d = days(v.at);
+      bot("client", `Прошло ${d} ${plural(d, "день", "дня", "дней")} после маникюра - пора на коррекцию.\nВыберите удобное время онлайн:`,
+          [[{t: "📅 Записаться на коррекцию", url: CFG.booking}], [{t: "💳 Моя карта", a: "card"}]]);
+    }
+    if (S.view !== "client") toast("Клиентке пришло напоминание о коррекции");
+  }
+  if (k === "50d"){
+    if (!S.visits.length) recordVisit();
+    S.visits.forEach(v => { v.rate = true; v.corr = true; });
+    const v = S.visits[S.visits.length - 1];
+    shift(Math.max(v.at + 50 * D - S.now, 60e3));
+    proposeWinback();
+    setView("owner");
+    toast("Бот предлагает владелице рассылку «Мы скучаем»");
+  }
+  $("now").textContent = fmtD(S.now) + ", " + fmtT(S.now);
+}
+
+// ===== ввод =====
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const v = $("inp").value.trim(); if (!v) return; $("inp").value = "";
+  me(S.view, v);
+  if (S.view === "client" && S.state === "feedback") return feedback(v);
+  if (S.view === "client" && !S.joined && /\d{7,}/.test(v.replace(/\D/g, ""))) { S.joined = true; return later(() => { bot("client", `Готово! Вы в клубе ${CFG.name}.\nСначала - как нас найти, вход не с улицы:`); sendRoute(); sendCard(); }); }
+  later(() => S.view === "owner" ? bot("owner", "Панель Miu Nails", ADMIN) : bot("client", S.joined ? `${CFG.name}\nЧем помочь?` : "Поделитесь номером, чтобы найти вашу запись.", S.joined ? MENU : [[{t: "📱 Поделиться номером", a: "phone"}]]));
+};
+function later(fn){ setTimeout(fn, 350); }
+function hl(a){ const b = kbdEl.querySelector(`[data-act="${a}"]`); if (b){ b.classList.add("hl"); setTimeout(() => b.classList.remove("hl"), 1500); } }
+
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => setView(b.dataset.view));
+document.querySelectorAll("[data-skip]").forEach(b => b.onclick = () => skip(b.dataset.skip));
+$("reset").onclick = () => { stopPlay(); fresh(); render(); start(); };
+
+// ===== автосценарий =====
+let playing = null;
+const wait = ms => new Promise((res, rej) => { const id = setTimeout(res, ms); playing && playing.timers.push(id); });
+async function tap(a, view){
+  if (!playing) throw 0;
+  if (view && S.view !== view) { setView(view); await wait(700); }
+  hl(a); await wait(900); if (!playing) throw 0;
+  const b = kbdEl.querySelector(`[data-act="${a}"]`); if (b) b.click(); await wait(1500);
+}
+async function play(){
+  stopPlay(); fresh(); render(); start();
+  playing = {timers: []}; $("play").textContent = "■ Стоп"; $("play").classList.add("stop");
+  try {
+    await wait(1400); await tap("phone");
+    await wait(2600); toast("Визит прошёл, ждём 2 часа"); await wait(1200); skip("2h");
+    await wait(1500); await tap("rate:5");
+    await wait(2200); toast("Прошло 3 недели"); await wait(1000); skip("3w");
+    await wait(2600); skip("50d");
+    await wait(2200); await tap("adm:wb_send", "owner");
+    await wait(1200); setView("client");
+  } catch (e) {}
+  stopPlay();
+}
+function stopPlay(){ if (playing) playing.timers.forEach(clearTimeout); playing = null; $("play").textContent = "▶ Сценарий"; $("play").classList.remove("stop"); }
+$("play").onclick = () => playing ? stopPlay() : play();
+
+fresh(); render(); start();
+if (location.hash === "#play") play();
+</script>
+</body>
+</html>

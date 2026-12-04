@@ -1,0 +1,6 @@
+hero.jpg — CC BY-SA 4.0, MicroPani — https://commons.wikimedia.org/wiki/File:Paznokcie_hybrydowe_matowe.jpg (resized)
+og.jpg — composed from the same file as hero.jpg (cropped)
+art.jpg — CC BY-SA 4.0, Köttbulleledaren — https://commons.wikimedia.org/wiki/File:Polished_purple_nails_with_nail_art_on.jpg (resized)
+polish.jpg — CC BY 2.0, Shixart1985 — https://commons.wikimedia.org/wiki/File:Selection_of_colorful_nail_polishes_displayed_on_a_shelf_in_a_beauty_salon_during_daytime.jpg (resized)
+mani.jpg — CC BY-SA 4.0, Øyvind Holmstad — https://commons.wikimedia.org/wiki/File:Manikyr_i_engen.jpg (resized)
+route/route-1.jpg, route/route-2.jpg, route/route-3.jpg — placeholders drawn for this demo, to be replaced with real photos of the entrance
